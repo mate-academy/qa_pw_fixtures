@@ -1,6 +1,8 @@
 import { faker } from '@faker-js/faker';
 
 export function generateNewArticleData(logger, tagNumber = 0) {
+  console.log('LOGGER IN GENERATOR:', logger?.constructor?.name);
+  console.log('DEBUG IN GENERATOR:', typeof logger?.debug);
   const tags = Array.from({ length: tagNumber }, () => faker.lorem.word());
 
   const article = {
@@ -10,7 +12,7 @@ export function generateNewArticleData(logger, tagNumber = 0) {
     tags,
   };
 
-  logger.debug(`Generated new article: ${JSON.stringify(article)}`);
+  logger.debug(`Generated new article: ${(article)}`);
 
   return article;
 }

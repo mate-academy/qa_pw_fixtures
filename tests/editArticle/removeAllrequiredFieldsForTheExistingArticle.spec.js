@@ -1,16 +1,14 @@
 import { test} from '../_fixtures/fixtures';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
-import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 import { generateNewUserData } from '../../src/common/testData/generateNewUserData';
-import { generateNewArticleData} from '../../src/common/testData/generateNewArticleData';
 import { TITLE_CANNOT_BE_EMPTY } from '../../src/ui/constants/articleErrorMessages';
+import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
-test.beforeEach(async ({page, logger}) => {
+test.beforeEach(async ({page, logger, articleWithOneTag}) => {
     const user = generateNewUserData(logger);
-    const article = generateNewArticleData(logger, 1);
 
     await signUpUser(page, user);
-    await createNewArticle(page, article);
+    await createNewArticle(page, articleWithOneTag);
 });
 
 test('Remove all required fields for the article', async ({viewArticlePage, editArticlePage}) => {

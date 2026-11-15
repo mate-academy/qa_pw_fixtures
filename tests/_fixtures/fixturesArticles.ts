@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as base } from '../_fixtures/fixturesGeneric';
 import { CreateArticlePage } from '../../src/ui/pages/article/CreateArticlePage';
 import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage';
 import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
@@ -24,16 +24,19 @@ export const test = base.extend<{
         const viewArticlePage = new ViewArticlePage(page);
         await use(viewArticlePage);
     },
-    articleWithoutTags : async ({}, use) => {
-        const articleWithoutTags = generateNewArticleData();
+    articleWithoutTags : async ({logger}, use) => {
+        console.log('LOGGER:', logger);
+        console.log('DEBUG TYPE:', typeof logger?.debug);
+        console.log('LOGGER CLASS:', logger?.constructor?.name);
+        const articleWithoutTags = generateNewArticleData(logger);
         await use(articleWithoutTags);
     },
-    articleWithOneTag : async ({}, use) => {
-        const articleWithOneTag = generateNewArticleData(1);
+    articleWithOneTag : async ({logger}, use) => {
+        const articleWithOneTag = generateNewArticleData(logger, 1);
         await use(articleWithOneTag);
     },
-    articleWithTwoTags : async ({}, use) => {
-        const articleWithTwoTags = generateNewArticleData(2);
+    articleWithTwoTags : async ({logger}, use) => {
+        const articleWithTwoTags = generateNewArticleData(logger, 2);
         await use(articleWithTwoTags);
     }
 })

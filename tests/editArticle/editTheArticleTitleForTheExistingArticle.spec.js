@@ -1,17 +1,15 @@
 import { test} from '../_fixtures/fixtures';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
-import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 import { generateNewUserData } from '../../src/common/testData/generateNewUserData';
-import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 import { generateNewTitle } from '../../src/common/testData/generateNewArticleData';
 import { reloadPage } from '../../src/ui/actions/article/waitForUrlAndReloadHelpers';
+import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
-test.beforeEach (async ({page, logger}) => {
+test.beforeEach (async ({page, logger, articleWithoutTags}) => {
     const user = generateNewUserData(logger);
-    const article = generateNewArticleData(logger);
     
     await signUpUser(page, user);
-    await createNewArticle(page, article);
+    await createNewArticle(page, articleWithoutTags);
 });
 
 test('Edit the article title', async ( {page, viewArticlePage, editArticlePage} ) => {
