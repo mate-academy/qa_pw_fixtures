@@ -12,7 +12,7 @@ export function generateNewArticleData(logger, tagNumber = 0) {
     tags,
   };
 
-  logger.debug(`Generated new article: ${(article)}`);
+  logger.debug(`Generated new article: ${article}`);
 
   return article;
 }

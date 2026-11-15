@@ -25,9 +25,6 @@ export const test = base.extend<{
         await use(viewArticlePage);
     },
     articleWithoutTags : async ({logger}, use) => {
-        console.log('LOGGER:', logger);
-        console.log('DEBUG TYPE:', typeof logger?.debug);
-        console.log('LOGGER CLASS:', logger?.constructor?.name);
         const articleWithoutTags = generateNewArticleData(logger);
         await use(articleWithoutTags);
     },

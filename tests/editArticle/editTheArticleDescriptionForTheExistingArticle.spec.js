@@ -6,11 +6,11 @@ import { generateNewDescription } from '../../src/common/testData/generateNewArt
 import { reloadPage } from '../../src/ui/actions/article/waitForUrlAndReloadHelpers';
 
 
-test.beforeEach(async ({page, logger, articleWithoutTags}) => {
+test.beforeEach(async ({page, logger, articleWithoutTags, homePage, createArticlePage, viewArticlePage }) => {
     const user = generateNewUserData(logger);
 
     await signUpUser(page, user);
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle({page, homePage, createArticlePage, viewArticlePage}, articleWithoutTags);
 });
 
 test('Edit the article description', async ({page, editArticlePage, viewArticlePage}) => {

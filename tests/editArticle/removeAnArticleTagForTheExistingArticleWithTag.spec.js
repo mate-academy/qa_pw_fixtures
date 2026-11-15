@@ -4,18 +4,17 @@ import { generateNewUserData } from '../../src/common/testData/generateNewUserDa
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
 
-test.beforeEach(async ({page, logger, articleWithOneTag}) => {
+test.beforeEach(async ({page, logger, articleWithOneTag, homePage, createArticlePage, viewArticlePage}) => {
     const user = generateNewUserData(logger);
 
     await signUpUser(page, user);
-    await createNewArticle(page, articleWithOneTag);
+    await createNewArticle({page, homePage, createArticlePage, viewArticlePage}, articleWithOneTag);
 });
 
 test('Remove tag for the article with tags', async ({page, editArticlePage, viewArticlePage}) => {
-    const tag = '';
     
     await viewArticlePage.openEditor();
-    await editArticlePage.deleteTag(tag);
+    await editArticlePage.deleteTag();
     await page.keyboard.press('Enter');
     await editArticlePage.updateArticle();
     await page.waitForURL('**/article/**');

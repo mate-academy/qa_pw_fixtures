@@ -5,11 +5,11 @@ import { generateNewTitle } from '../../src/common/testData/generateNewArticleDa
 import { reloadPage } from '../../src/ui/actions/article/waitForUrlAndReloadHelpers';
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
-test.beforeEach (async ({page, logger, articleWithoutTags}) => {
+test.beforeEach (async ({page, logger, articleWithoutTags, homePage, createArticlePage, viewArticlePage}) => {
     const user = generateNewUserData(logger);
     
     await signUpUser(page, user);
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle({page, homePage, createArticlePage, viewArticlePage}, articleWithoutTags);
 });
 
 test('Edit the article title', async ( {page, viewArticlePage, editArticlePage} ) => {

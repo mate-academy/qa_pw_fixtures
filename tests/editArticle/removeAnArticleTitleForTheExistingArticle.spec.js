@@ -4,11 +4,11 @@ import { generateNewUserData } from '../../src/common/testData/generateNewUserDa
 import { TITLE_CANNOT_BE_EMPTY } from '../../src/ui/constants/articleErrorMessages';
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
-test.beforeEach(async ({page, logger, articleWithOneTag}) => {
+test.beforeEach(async ({page, logger, articleWithOneTag, homePage, createArticlePage, viewArticlePage}) => {
     const user = generateNewUserData(logger);
 
     await signUpUser(page, user);
-    await createNewArticle(page, articleWithOneTag);
+    await createNewArticle({page, homePage, createArticlePage, viewArticlePage}, articleWithOneTag);
 });
 
 test('Remove article title', async ({viewArticlePage, editArticlePage}) => {

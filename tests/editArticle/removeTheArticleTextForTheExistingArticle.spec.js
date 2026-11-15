@@ -5,11 +5,11 @@ import { BODY_CANNOT_BE_EMPTY } from '../../src/ui/constants/articleErrorMessage
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
 
 
-test.beforeEach(async ({page, logger, articleWithoutTags}) => {
+test.beforeEach(async ({page, logger, articleWithoutTags, homePage, createArticlePage, viewArticlePage}) => {
     const user = generateNewUserData(logger);
 
     await signUpUser(page, user);
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle({page, homePage, createArticlePage, viewArticlePage}, articleWithoutTags);
 });
 
 test('Remove the article text', async ({viewArticlePage, editArticlePage}) => {

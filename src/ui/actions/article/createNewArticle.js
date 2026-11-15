@@ -1,14 +1,8 @@
-import { HomePage } from '../../pages/HomePage';
-import { CreateArticlePage } from '../../pages/article/CreateArticlePage';
-import { ViewArticlePage } from '../../pages/article/ViewArticlePage';
-import { test } from '@playwright/test';
+import { test } from '../../../../tests/_fixtures/fixtures.js';
 
 
-export async function createNewArticle (page, article) {
+export async function createNewArticle ( { page, homePage, createArticlePage, viewArticlePage }, article) {
     await test.step (`Create new article`, async () => {
-    const homePage = new HomePage(page);
-    const createArticlePage = new CreateArticlePage(page);
-    const viewArticlePage = new ViewArticlePage(page);
     await homePage.clickNewArticleLink();
 
     await createArticlePage.fillTitleField(article.title);

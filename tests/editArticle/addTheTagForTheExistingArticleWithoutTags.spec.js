@@ -5,12 +5,12 @@ import { generateNewUserData } from '../../src/common/testData/generateNewUserDa
 import { generateTag } from '../../src/common/testData/generateNewArticleData';
 import { reloadPage } from '../../src/ui/actions/article/waitForUrlAndReloadHelpers';
 
-test.beforeEach(async ({page, logger, articleWithoutTags}) => {
+test.beforeEach(async ({page, logger, articleWithoutTags, homePage, createArticlePage, viewArticlePage}) => {
 
     const user = generateNewUserData(logger);
     await signUpUser(page, user);
     
-    await createNewArticle(page, articleWithoutTags);
+    await createNewArticle({page, homePage, createArticlePage, viewArticlePage}, articleWithoutTags);
 });
 
 test('Add tag for the article without tags', async ({page, viewArticlePage, editArticlePage}) => {
